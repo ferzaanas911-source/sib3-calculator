@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>♕Sib3♕</title>
+  <style>
+    body{
+      margin:0;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background: radial-gradient(circle, orange 0%, black 100%);
+      color: #eafcff;
+      padding: 24px;
+    }
+    h1, h2 {
+      text-align: center;
+      margin: 8px 0;
+    }
+    h1 { font-size: 40px; color: #ffd27f; text-shadow: 2px 2px 5px #000; }
+    h2 { font-size: 20px; color: #ffb347; }
+    .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .cadre {
+      background: rgba(0,0,0,0.7);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      flex: 1;
+    }
+    .cadre h3 {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 22px;
+      color: #ffa64d;
+    }
+    .item {
+      margin-bottom: 12px;
+    }
+    .item label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    .item input {
+      width: 100%;
+      padding: 6px;
+      font-size: 16px;
+      border: 1px solid #999;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .total {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .profit-box {
+      background: rgba(0,0,0,0.8);
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 500px;
+      margin: 0 auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    }
+    .profit-box h3 {
+      margin-bottom: 10px;
+      color: #ffa64d;
+      font-size: 22px;
+    }
+    .timer {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #ffd27f;
+    }
+    #profitValue {
+      font-size: 22px;
+      font-weight: bold;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #ffa64d;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #ffcc80;
+    }
+  </style>
+</head>
+<body>
+  <h1>♕Sib3♕</h1>
+  <h2>🦈 L der3i wa salamon 🦈</h2>
+
+  <div class="container">
+    <!-- LEFT FRAME -->
+    <div class="cadre">
+      <h3>chra dial l7out</h3>
+
+      <!-- Salamon -->
+      <div class="item">
+        <label>Salamon - Price</label>
+        <input type="number" id="price_salamon_chra" oninput="calculate('chra')">
+      </div>
+      <div class="item">
+        <label>Salamon - Quantity</label>
+        <input type="number" id="qty_salamon_chra" oninput="calculate('chra')">
+      </div>
+      <div class="item">
+        <label>Salamon - Total</label>
+        <input type="text" id="total_salamon_chra" readonly>
+      </div>
+
+      <!-- Der3i -->
+      <div class="item">
+        <label>Der3i - Price</label>
+        <input type="number" id="price_der3i_chra" oninput="calculate('chra')">
+      </div>
+      <div class="item">
+        <label>Der3i - Quantity</label>
+        <input type="number" id="qty_der3i_chra" oninput="calculate('chra')">
+      </div>
+      <div class="item">
+        <label>Der3i - Total</label>
+        <input type="text" id="total_der3i_chra" readonly>
+      </div>
+
+      <div class="total">
+        Total: <input type="text" id="grand_total_chra" readonly>
+      </div>
+    </div>
+
+    <!-- RIGHT FRAME -->
+    <div class="cadre">
+      <h3>bi3 dial l7out</h3>
+
+      <!-- Salamon -->
+      <div class="item">
+        <label>Salamon - Price</label>
+        <input type="number" id="price_salamon_bi3" oninput="calculate('bi3')">
+      </div>
+      <div class="item">
+        <label>Salamon - Quantity</label>
+        <input type="number" id="qty_salamon_bi3" oninput="calculate('bi3')">
+      </div>
+      <div class="item">
+        <label>Salamon - Total</label>
+        <input type="text" id="total_salamon_bi3" readonly>
+      </div>
+
+      <!-- Der3i -->
+      <div class="item">
+        <label>Der3i - Price</label>
+        <input type="number" id="price_der3i_bi3" oninput="calculate('bi3')">
+      </div>
+      <div class="item">
+        <label>Der3i - Quantity</label>
+        <input type="number" id="qty_der3i_bi3" oninput="calculate('bi3')">
+      </div>
+      <div class="item">
+        <label>Der3i - Total</label>
+        <input type="text" id="total_der3i_bi3" readonly>
+      </div>
+
+      <div class="total">
+        Total: <input type="text" id="grand_total_bi3" readonly>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFIT BOX -->
+  <div class="profit-box">
+    <h3>𓃬 rba7 dial nhar kalm 𓃬</h3>
+    <div class="timer" id="timer">24:00:00</div>
+    <div id="profitValue">Profit: 0.00</div>
+    <button onclick="calculateProfit()">Enter</button>
+  </div>
+
+  <script>
+    function calculate(type) {
+      // salamon
+      const price_s = parseFloat(document.getElementById(`price_salamon_${type}`).value) || 0;
+      const qty_s = parseFloat(document.getElementById(`qty_salamon_${type}`).value) || 0;
+      const total_s = price_s * qty_s;
+      document.getElementById(`total_salamon_${type}`).value = total_s;
+
+      // der3i
+      const price_d = parseFloat(document.getElementById(`price_der3i_${type}`).value) || 0;
+      const qty_d = parseFloat(document.getElementById(`qty_der3i_${type}`).value) || 0;
+      const total_d = price_d * qty_d;
+      document.getElementById(`total_der3i_${type}`).value = total_d;
+
+      // grand total
+      document.getElementById(`grand_total_${type}`).value = total_s + total_d;
+    }
+
+    // format number
+    function fmt(x){ return x.toFixed(2); }
+
+    let accumulatedProfit = 0; // store profit
+
+    function calculateProfit(){
+      const totalChra = parseFloat(document.getElementById("grand_total_chra").value) || 0;
+      const totalBi3  = parseFloat(document.getElementById("grand_total_bi3").value)  || 0;
+      const profit = totalBi3 - totalChra; // this entry
+      accumulatedProfit += profit; // accumulate
+      const box = document.getElementById("profitValue");
+      box.textContent = "Profit: " + fmt(accumulatedProfit);
+      if(accumulatedProfit < 0){
+        box.style.color = "#ff4d4d"; // red
+      } else if(accumulatedProfit > 0){
+        box.style.color = "#8ef86e"; // green
+      } else {
+        box.style.color = "#fff";
+      }
+    }
+
+    // 24h timer
+    let timeLeft = 24*60*60;
+    function updateTimer(){
+      const h = Math.floor(timeLeft/3600);
+      const m = Math.floor((timeLeft%3600)/60);
+      const s = timeLeft % 60;
+      document.getElementById("timer").textContent =
+        `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      timeLeft--;
+      if(timeLeft < 0){
+        timeLeft = 24*60*60;
+        resetProfit();
+      }
+    }
+    function resetProfit(){
+      accumulatedProfit = 0;
+      document.getElementById("profitValue").textContent = "Profit: 0.00";
+      document.getElementById("profitValue").style.color = "#fff";
+    }
+    setInterval(updateTimer,1000);
+  </script>
+</body>
+</html>
